@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ultra POS — لوحة الزبائن</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F5FA;--ink:#0F172A;--muted:#64748B;--line:#E2E8F0;--brand:#4F46E5;--ok:#16A34A;--warn:#D97706;--bad:#DC2626}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+.top{background:#1E1B4B;color:#fff;padding:0 20px;height:62px;display:flex;align-items:center;gap:12px}
+.top img{width:34px;height:34px;border-radius:10px}
+.top b{font-size:18px;flex:1}
+.top button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.wrap{max-width:1250px;margin:0 auto;padding:22px 16px}
+button,input,select,textarea{font:inherit}
+button{border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--brand);color:#fff}
+.soft{background:#EEF2FF;color:var(--brand)}
+input,select,textarea{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px}
+#login{max-width:400px;margin:70px auto;padding:30px}
+#login h2{margin-bottom:12px}
+#login input{width:100%;margin:6px 0 10px}
+#login button{width:100%;padding:12px}
+.err{color:var(--bad);font-weight:700;min-height:22px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.stat{cursor:pointer}.stat.on{outline:2px solid var(--brand)}
+.tools{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-bottom:16px}
+.tool{padding:16px}.tool h3{font-size:16px;margin-bottom:8px}
+.tool .line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tool .line input{flex:1;min-width:160px}
+.outbox{font-family:Consolas,monospace;direction:ltr;font-weight:700;font-size:17px;background:#F1F5F9;border-radius:10px;padding:9px 12px;flex:1;min-height:42px;word-break:break-all}
+.dlb{display:inline-block;border-radius:8px;padding:2px 8px;font-size:12.5px;font-weight:700;margin:1px}
+.dlb.w{background:#E0E7FF;color:#3730A3}.dlb.a{background:#DCFCE7;color:#166534}.dlb.n{background:#FEE2E2;color:#991B1B}
+.muted{color:var(--muted);font-size:13px}
+.stat{padding:16px}
+.stat small{color:var(--muted);font-weight:700}
+.stat b{display:block;font-size:30px;line-height:1.3}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar input{flex:1;min-width:200px}
+table{width:100%;border-collapse:collapse}
+th{color:var(--muted);font-size:13px;text-align:right;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:middle}
+tr:hover td{background:#FAFBFF}
+.phone{direction:ltr;display:inline-block;font-weight:700}
+.st{border-radius:999px;padding:3px 6px;font-weight:700;font-size:13px}
+.st.new{background:#E0E7FF;color:#3730A3}.st.contacted{background:#FEF3C7;color:#92400E}.st.activated{background:#DCFCE7;color:#166534}.st.not_interested{background:#F1F5F9;color:#475569}
+.acts a{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#F1F5F9;text-decoration:none;margin-left:4px}
+.acts a.wa{background:#DCFCE7}
+.notes{width:100%;min-width:160px;resize:vertical;min-height:36px;font-size:13.5px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.scroll{overflow:auto}
+@media (max-width:900px){.tools{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)} th.opt,td.opt{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><img src="logo.png" alt=""><b>لوحة الزبائن — Ultra POS</b><span id="who" style="font-size:13px;opacity:.8"></span><button id="logout" style="display:none">خروج</button></div>
+
+<div id="login" class="card">
+  <h2>دخول المدير</h2>
+  <p style="color:var(--muted);font-size:14px;margin-bottom:10px">الحساب الذي أنشأته في Supabase ← Authentication ← Users، وبريده مضاف في جدول admins.</p>
+  <form id="loginForm">
+    <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username" dir="ltr" required>
+    <input id="pass" type="password" placeholder="كلمة السر" autocomplete="current-password" dir="ltr" required>
+    <div class="err" id="loginErr"></div>
+    <button class="primary" type="submit">دخول</button>
+  </form>
+</div>
+
+<div class="wrap" id="app" style="display:none">
+  <div class="stats">
+    <div class="card stat" data-dl=""><small>كل المسجّلين</small><b id="s-all">0</b></div>
+    <div class="card stat"><small>اليوم</small><b id="s-today">0</b></div>
+    <div class="card stat"><small>آخر 7 أيام</small><b id="s-week">0</b></div>
+    <div class="card stat" data-dl="any"><small>سجّل وحمّل</small><b id="s-dl" style="color:var(--brand)">0</b></div>
+    <div class="card stat" data-dl="none"><small>سجّل ولم يحمّل</small><b id="s-nodl" style="color:var(--bad)">0</b></div>
+    <div class="card stat" data-st="activated"><small>مفعّلون (زبائن)</small><b id="s-act" style="color:var(--ok)">0</b></div>
+  </div>
+
+  <div class="tools">
+    <div class="card tool">
+      <h3>🔑 الرمز</h3>
+      <div class="line"><input id="codeIn" placeholder="أدخل الرمز…" dir="ltr" autocomplete="off" spellcheck="false"></div>
+      <div class="line" style="margin-top:8px"><div class="outbox" id="codeOut"></div><button class="soft" id="codeCopy">نسخ</button></div>
+    </div>
+    <div class="card tool">
+      <h3>📊 Google Sheet <span class="muted" id="gsState"></span></h3>
+      <div class="line">
+        <input id="gsUrl" placeholder="رابط Web app (…/exec)" dir="ltr">
+        <input id="gsSecret" placeholder="الكلمة السرية" dir="ltr" style="max-width:170px">
+        <button class="primary" id="gsSync">ربط ومزامنة</button>
+      </div>
+      <div class="muted" style="margin-top:6px">بعد الربط: كل تغيير في اللوحة يُرسل للورقة تلقائياً. طريقة التركيب في الملف google-sheets/Code.gs.</div>
+    </div>
+  </div>
+  <div class="card" style="padding:14px">
+    <div class="bar">
+      <input id="q" placeholder="ابحث بالاسم أو اللقب أو الهاتف أو الولاية…">
+      <select id="fStatus"><option value="">كل الحالات</option><option value="new">جديد</option><option value="contacted">تم الاتصال</option><option value="activated">مفعّل</option><option value="not_interested">غير مهتم</option></select>
+      <select id="fDl"><option value="">كل التحميلات</option><option value="any">حمّل (أي شيء)</option><option value="both">حمّل البرنامج والتطبيق</option><option value="win_only">حمّل البرنامج فقط</option><option value="apk_only">حمّل التطبيق فقط</option><option value="none">سجّل ولم يحمّل</option></select>
+      <button class="soft" id="refresh">تحديث</button>
+      <button class="soft" id="csv">تصدير Excel (CSV)</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>التاريخ</th><th>الاسم واللقب</th><th>الهاتف</th><th class="opt">الولاية</th><th class="opt">نوع المحل</th><th>التحميل</th><th>الحالة</th><th class="opt">ملاحظات</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" style="display:none">لا يوجد زبائن بعد.</div>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="md5.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  var C = window.ULTRAPOS || {};
+  var db = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+  var all = [];
+  var STATUS = { new: 'جديد', contacted: 'تم الاتصال', activated: 'مفعّل', not_interested: 'غير مهتم' };
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fmt(d) { var x = new Date(d); return x.toLocaleDateString('fr-DZ') + ' ' + x.toLocaleTimeString('fr-DZ', { hour: '2-digit', minute: '2-digit' }); }
+
+  async function session() {
+    var s = (await db.auth.getSession()).data.session;
+    $('login').style.display = s ? 'none' : 'block';
+    $('app').style.display = s ? 'block' : 'none';
+    $('logout').style.display = s ? 'inline-block' : 'none';
+    $('who').textContent = s ? s.user.email : '';
+    if (s) load();
+  }
+
+  $('loginForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    $('loginErr').textContent = '';
+    var r = await db.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pass').value });
+    if (r.error) { $('loginErr').textContent = 'البريد أو كلمة السر غير صحيحة.'; return; }
+    session();
+  });
+  $('logout').onclick = async function () { await db.auth.signOut(); session(); };
+
+  async function load() {
+    var r = await db.from('leads').select('*').order('created_at', { ascending: false }).limit(5000);
+    if (r.error) { alert('تعذّر التحميل: ' + r.error.message); return; }
+    all = r.data;
+    if (all.length === 0) {
+      // حساب صحيح لكن بريده غير مضاف في admins: القواعد تعيد قائمة فارغة
+      $('empty').textContent = 'لا يوجد زبائن بعد — أو أن بريدك غير مضاف في جدول admins في Supabase.';
+    }
+    stats(); render(); syncSheet(true);
+  }
+
+  function stats() {
+    var now = Date.now(), day = new Date(); day.setHours(0, 0, 0, 0);
+    $('s-all').textContent = all.length;
+    $('s-today').textContent = all.filter(function (l) { return new Date(l.created_at) >= day; }).length;
+    $('s-week').textContent = all.filter(function (l) { return now - new Date(l.created_at) < 7 * 864e5; }).length;
+    $('s-dl').textContent = all.filter(function (l) { return dlKind(l) !== 'none'; }).length;
+    $('s-nodl').textContent = all.filter(function (l) { return dlKind(l) === 'none'; }).length;
+    $('s-act').textContent = all.filter(function (l) { return l.status === 'activated'; }).length;
+  }
+
+  function dlKind(l) {
+    var w = !!l.downloaded_windows_at, a = !!l.downloaded_android_at;
+    return w && a ? 'both' : w ? 'win_only' : a ? 'apk_only' : 'none';
+  }
+  function dlText(l) {
+    var k = dlKind(l);
+    return k === 'both' ? 'البرنامج + التطبيق' : k === 'win_only' ? 'البرنامج فقط' : k === 'apk_only' ? 'التطبيق فقط' : 'لم يحمّل';
+  }
+  function filtered() {
+    var q = $('q').value.trim().toLowerCase(), st = $('fStatus').value, fd = $('fDl').value;
+    return all.filter(function (l) {
+      if (st && l.status !== st) return false;
+      if (fd === 'any' && dlKind(l) === 'none') return false;
+      if (fd && fd !== 'any' && dlKind(l) !== fd) return false;
+      if (!q) return true;
+      return [l.first_name, l.last_name, l.phone, l.wilaya, l.business].join(' ').toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  function render() {
+    var list = filtered();
+    $('empty').style.display = list.length ? 'none' : 'block';
+    $('rows').innerHTML = list.map(function (l) {
+      var intl = '213' + l.phone.slice(1);
+      var msg = encodeURIComponent('السلام عليكم ' + l.first_name + '، معاك فريق Ultra POS. شكراً على تحميل النسخة التجريبية، إذا تحتاج مساعدة في التثبيت ولا التفعيل راني هنا.');
+      return '<tr data-id="' + l.id + '">' +
+        '<td style="white-space:nowrap;color:var(--muted);font-size:13px">' + fmt(l.created_at) + '</td>' +
+        '<td><b>' + esc(l.first_name) + ' ' + esc(l.last_name) + '</b></td>' +
+        '<td><span class="phone">' + esc(l.phone) + '</span></td>' +
+        '<td class="opt">' + esc(l.wilaya) + '</td><td class="opt">' + esc(l.business) + '</td>' +
+        '<td style="white-space:nowrap">' + (l.downloaded_windows_at ? '<span class="dlb w" title="' + fmt(l.downloaded_windows_at) + '">🖥️ البرنامج</span>' : '') +
+          (l.downloaded_android_at ? '<span class="dlb a" title="' + fmt(l.downloaded_android_at) + '">📱 التطبيق</span>' : '') +
+          (dlKind(l) === 'none' ? '<span class="dlb n">لم يحمّل</span>' : '') + '</td>' +
+        '<td><select class="st ' + l.status + '" data-f="status">' + Object.keys(STATUS).map(function (k) { return '<option value="' + k + '"' + (k === l.status ? ' selected' : '') + '>' + STATUS[k] + '</option>'; }).join('') + '</select></td>' +
+        '<td class="opt"><textarea class="notes" data-f="notes" placeholder="ملاحظة…">' + esc(l.notes) + '</textarea></td>' +
+        '<td class="acts" style="white-space:nowrap"><a class="wa" target="_blank" rel="noopener" title="واتساب" href="https://wa.me/' + intl + '?text=' + msg + '">💬</a><a title="اتصال" href="tel:' + esc(l.phone) + '">📞</a></td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  $('rows').addEventListener('change', async function (e) {
+    var f = e.target.getAttribute('data-f'); if (!f) return;
+    var id = +e.target.closest('tr').getAttribute('data-id');
+    var patch = {}; patch[f] = e.target.value || null;
+    var r = await db.from('leads').update(patch).eq('id', id);
+    if (r.error) { alert('لم يُحفظ: ' + r.error.message); return; }
+    var l = all.find(function (x) { return x.id === id; }); l[f] = patch[f];
+    if (f === 'status') { e.target.className = 'st ' + l.status; stats(); }
+    syncSheet(true);
+  });
+
+  // ---- الرمز: الناتج يظهر مباشرة أثناء الكتابة
+  $('codeIn').addEventListener('input', function () {
+    var v = $('codeIn').value.trim().toUpperCase();
+    $('codeOut').textContent = v ? window.md5Hex(v) : '';
+  });
+  $('codeCopy').onclick = function () {
+    var t = $('codeOut').textContent; if (!t) return;
+    navigator.clipboard.writeText(t).then(function () { $('codeCopy').textContent = 'تم ✓'; setTimeout(function () { $('codeCopy').textContent = 'نسخ'; }, 1500); });
+  };
+
+  // ---- Google Sheet: نرسل كل السجلات إلى Apps Script (يعيد كتابة الورقة)
+  var GS = 'ultrapos_gsheet';
+  try { var g = JSON.parse(localStorage.getItem(GS) || 'null'); if (g) { $('gsUrl').value = g.url; $('gsSecret').value = g.secret; } } catch (e) {}
+  async function syncSheet(quiet) {
+    var url = $('gsUrl').value.trim(), secret = $('gsSecret').value.trim();
+    if (!url) { if (!quiet) $('gsState').textContent = '— الصق رابط Web app أولاً'; return; }
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(url)) { $('gsState').textContent = '— الرابط يجب أن ينتهي بـ /exec'; return; }
+    try { localStorage.setItem(GS, JSON.stringify({ url: url, secret: secret })); } catch (e) {}
+    var rows = all.map(function (l) {
+      return { date: fmt(l.created_at), first: l.first_name, last: l.last_name, phone: l.phone, wilaya: l.wilaya, business: l.business,
+        status: STATUS[l.status], downloads: dlText(l), win: l.downloaded_windows_at ? fmt(l.downloaded_windows_at) : '',
+        apk: l.downloaded_android_at ? fmt(l.downloaded_android_at) : '', notes: l.notes, source: l.source };
+    });
+    $('gsState').textContent = '— جارٍ الإرسال…';
+    try {
+      // Apps Script لا يسمح بقراءة الرد من صفحة أخرى (CORS): نرسل نصاً عادياً بلا انتظار رد
+      await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ secret: secret, rows: rows }) });
+      $('gsState').textContent = '— ✓ أُرسل ' + rows.length + ' زبون (' + new Date().toLocaleTimeString('fr-DZ', { hour: '2-digit', minute: '2-digit' }) + ')';
+    } catch (e) { $('gsState').textContent = '— ✗ تعذّر الإرسال'; }
+  }
+  $('gsSync').onclick = function () { syncSheet(false); };
+  $('fDl').addEventListener('change', render);
+  document.querySelectorAll('.stat').forEach(function (c) {
+    c.addEventListener('click', function () {
+      if (c.hasAttribute('data-dl')) { $('fDl').value = c.getAttribute('data-dl'); $('fStatus').value = ''; }
+      if (c.hasAttribute('data-st')) { $('fStatus').value = c.getAttribute('data-st'); $('fDl').value = ''; }
+      document.querySelectorAll('.stat').forEach(function (x) { x.classList.toggle('on', x === c); });
+      render();
+    });
+  });
+  $('q').addEventListener('input', render);
+  $('fStatus').addEventListener('change', render);
+  $('refresh').onclick = load;
+  $('csv').onclick = function () {
+    var head = ['التاريخ', 'الاسم', 'اللقب', 'الهاتف', 'الولاية', 'نوع المحل', 'الحالة', 'التحميل', 'ملاحظات', 'المصدر'];
+    var lines = [head].concat(filtered().map(function (l) { return [fmt(l.created_at), l.first_name, l.last_name, "'" + l.phone, l.wilaya, l.business, STATUS[l.status], dlText(l), l.notes, l.source]; }));
+    var csv = '﻿' + lines.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'ultrapos-leads.csv'; a.click();
+  };
+  session();
+})();
+</script>
+</body>
+</html>

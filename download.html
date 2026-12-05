@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ultra POS — تحميل</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#4F46E5;--deep:#1E1B4B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:'Cairo',Tahoma,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px;background:#fff;color:#0F172A}
+main{width:100%;max-width:760px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:560px;margin:0 auto}
+.trial{text-align:center;margin:0 auto 22px;font-size:22px;font-weight:900;color:#1E1B4B}
+.trial span{background:linear-gradient(135deg,#F97316,#F59E0B);color:#fff;border-radius:12px;padding:2px 12px;margin:0 4px}
+.help{margin-top:40px;background:#EEF2FF;border:1px solid #C7D2FE;border-right:6px solid #4F46E5;border-radius:20px;padding:24px 20px;box-shadow:0 8px 24px rgba(79,70,229,.08)}
+.help h3{font-size:19px;font-weight:900;margin-bottom:10px;color:#1E1B4B;white-space:nowrap}
+.ss{background:#fff;border:1px solid #E0E7FF;border-radius:16px;padding:22px 16px 16px}
+.help ol{padding-right:22px;color:#334155;font-size:16px;line-height:2}
+.help b{color:#0F172A}
+.ss{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.win{position:relative;background:#0063B1;color:#fff;border-radius:8px;padding:22px 18px 18px;min-height:190px;display:flex;flex-direction:column;font-family:'Segoe UI',Tahoma,sans-serif}
+.win .n{position:absolute;top:-12px;left:-10px;width:30px;height:30px;border-radius:50%;background:#F59E0B;color:#1E1B4B;font-weight:900;display:grid;place-items:center;font-family:'Cairo',sans-serif}
+.win h4{font-size:16px;font-weight:700;margin-bottom:10px}
+.win p{font-size:13px;line-height:1.6;opacity:.95}
+.win .lnk{display:inline-block;margin-top:6px;font-weight:700;text-decoration:underline;outline:2px solid #F59E0B;outline-offset:3px;border-radius:3px}
+.win .bar{margin-top:auto;padding-top:18px;display:flex;gap:8px;justify-content:flex-end}
+.win .b{border:1px solid #fff;padding:4px 12px;font-size:13px;border-radius:2px}
+.win .b.hl{background:#fff1;outline:2px solid #F59E0B;outline-offset:2px;font-weight:700}
+@media (max-width:560px){.ss{grid-template-columns:1fr}.help{padding:20px 14px}.help h3{font-size:clamp(13px,4.2vw,19px)}.trial{font-size:19px}}
+.dlbtn{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;border-radius:20px;padding:20px 14px;font-weight:900;font-size:21px;color:#fff;cursor:pointer;border:0;font-family:inherit;
+  background:linear-gradient(135deg,var(--brand),#4338CA);box-shadow:0 12px 30px rgba(79,70,229,.35);transition:transform .15s}
+.dlbtn.apk{background:linear-gradient(135deg,#16A34A,#15803D);box-shadow:0 12px 30px rgba(22,163,74,.35)}
+.dlbtn:hover{transform:translateY(-3px)}
+.dlbtn .i{font-size:38px;line-height:1}
+.dlbtn small{font-weight:600;font-size:13px;opacity:.9}
+.dlbtn .go{margin-top:6px;background:#fff;color:var(--deep);border-radius:12px;padding:6px 22px;font-size:17px}
+@media (max-width:480px){.dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <p class="trial">جرّبه لمدة <span><b id="trial-days">7</b> أيام</span> مجاناً</p>
+  <div class="dl">
+    <a class="dlbtn" id="dl-win" href="#"><span class="i">🖥️</span>البرنامج<small>للحاسوب — ويندوز 10 / 11 (89 م.ب)</small><span class="go">⬇ تحميل</span></a>
+    <a class="dlbtn apk" id="dl-apk" href="#"><span class="i">📱</span>التطبيق<small>للهاتف — أندرويد (104 م.ب)</small><span class="go">⬇ تحميل</span></a>
+  </div>
+  <section class="help">
+    <h3>إذا ظهرت نافذة زرقاء عند فتح المثبّت:</h3>
+    <ol>
+      <li>هذا عادي للبرامج الجديدة. اضغط <b>«مزيد من المعلومات»</b>.</li>
+      <li>ثم اضغط <b>«التشغيل على أي حال»</b>.</li>
+      <li>اتبع خطوات التثبيت، ثم افتح Ultra POS من سطح المكتب.</li>
+    </ol>
+    <div class="ss" aria-hidden="true">
+      <div class="win"><span class="n">1</span>
+        <h4>قام Windows بحماية الكمبيوتر</h4>
+        <p>منع Microsoft Defender SmartScreen تطبيقاً غير معروف من البدء.</p>
+        <p><span class="lnk">مزيد من المعلومات</span></p>
+        <div class="bar"><span class="b">عدم التشغيل</span></div>
+      </div>
+      <div class="win"><span class="n">2</span>
+        <h4>قام Windows بحماية الكمبيوتر</h4>
+        <p>التطبيق: UltraPOS-Setup.exe</p>
+        <div class="bar"><span class="b hl">التشغيل على أي حال</span><span class="b">عدم التشغيل</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script>
+  var c = window.ULTRAPOS || {};
+  document.getElementById('dl-win').href = c.windowsDownloadUrl || '#';
+  document.getElementById('dl-apk').href = c.androidDownloadUrl || '#';
+  if (c.trialDays) document.getElementById('trial-days').textContent = c.trialDays;
+</script>
+</body>
+</html>

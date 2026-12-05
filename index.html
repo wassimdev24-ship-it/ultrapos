@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultra POS — برنامج البيع الذكي</title>
+<meta name="description" content="Ultra POS: برنامج كاشير وتسيير محلات مدمج بالذكاء الاصطناعي. مبيعات، مخزون، ديون، أرباح، وتطبيق للهاتف. جرّبه 7 أيام مجاناً.">
+<meta property="og:title" content="Ultra POS — برنامج البيع الذكي">
+<meta property="og:description" content="كاشير وتسيير محلات بالذكاء الاصطناعي. جرّبه 7 أيام مجاناً.">
+<meta property="og:image" content="screenshots/pos.jpg">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7FB;--ink:#0F172A;--muted:#5B6478;--line:#E3E6EF;--card:#fff;--brand:#4F46E5;--brand2:#7C3AED;--deep:#1E1B4B;--orange:#F97316;--ok:#16A34A;--bad:#DC2626}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 26px;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(135deg,var(--orange),#F59E0B);color:#1E1B4B;box-shadow:0 10px 30px rgba(249,115,22,.35)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn.brand{background:linear-gradient(135deg,var(--brand),#4338CA);color:#fff;box-shadow:0 10px 30px rgba(79,70,229,.3)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(30,27,75,.92);backdrop-filter:blur(10px);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;text-decoration:none;direction:ltr}
+.logo img{width:38px;height:38px;border-radius:11px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:700;opacity:.85}
+nav a:hover{opacity:1}
+nav .btn{padding:9px 18px;opacity:1}
+
+/* hero */
+.hero{color:#fff;background:radial-gradient(900px 600px at 85% -10%,#6366F1,transparent 60%),radial-gradient(800px 600px at 0% 110%,#7C3AED,transparent 55%),linear-gradient(160deg,#1E1B4B,#251F6B 55%,#1A1745);padding:70px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:linear-gradient(90deg,#F59E0B,#F97316);color:#1E1B4B;font-weight:800;padding:5px 16px;border-radius:999px;font-size:15px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.25;font-weight:900;margin:16px 0 14px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#A5B4FC,#F0ABFC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:19px;color:#E0E7FF;max-width:540px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px}
+.hero .trust{display:flex;gap:18px;flex-wrap:wrap;color:#C7D2FE;font-weight:700;font-size:14.5px}
+.hero .shot{border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);border:6px solid #0B0A1F;border-bottom:0;margin-top:20px}
+
+/* sections */
+section{padding:80px 0}
+.head{text-align:center;max-width:700px;margin:0 auto 44px}
+.head h2{font-size:clamp(28px,3.6vw,40px);font-weight:900;line-height:1.3}
+.head p{color:var(--muted);font-size:17.5px;margin-top:8px}
+.problems{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.problem{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;border-top:5px solid var(--bad)}
+.problem b{display:block;font-size:18px;margin:8px 0 4px}
+.problem span{color:var(--muted);font-size:15px}
+.problem .ic{font-size:30px}
+
+.feature{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:center;margin-bottom:70px}
+.feature:nth-child(even){grid-template-columns:1.2fr 1fr}
+.feature:nth-child(even) .txt{order:2}
+.feature .txt .tag{color:var(--brand);font-weight:800;font-size:14.5px}
+.feature h3{font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.35;margin:6px 0 10px}
+.feature p{color:var(--muted);font-size:17px}
+.feature ul{list-style:none;margin-top:14px}
+.feature li{padding:5px 0 5px;font-weight:600}
+.feature li::before{content:"✓";color:var(--ok);font-weight:900;margin-left:10px}
+.frame{border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,.18);border:1px solid var(--line);background:#fff}
+.frame.small{max-width:440px;margin:0 auto}
+.chat-demo{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.chat-demo span{align-self:flex-start;background:linear-gradient(135deg,var(--brand),#4338CA);color:#fff;padding:8px 16px;border-radius:16px 16px 4px 16px;font-weight:700}
+.chat-demo span.r{align-self:flex-end;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 16px 4px}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.mini .ic{width:46px;height:46px;border-radius:14px;background:#EEF2FF;display:grid;place-items:center;font-size:24px;margin-bottom:10px}
+.mini b{display:block;font-size:17px}
+.mini span{color:var(--muted);font-size:14.5px}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery figure{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:zoom-in}
+.gallery figcaption{padding:10px 14px;font-weight:700;font-size:15px}
+
+.price{background:linear-gradient(135deg,#1E1B4B,#3730A3);color:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.price h2{font-size:clamp(28px,3.4vw,40px);font-weight:900}
+.price ul{list-style:none;margin-top:12px}
+.price li{padding:4px 0;font-weight:700;color:#E0E7FF}
+.price li::before{content:"✓";color:#4ADE80;margin-left:10px}
+.price .big{font-size:64px;font-weight:900;line-height:1;color:#FDBA74}
+
+/* signup */
+#download{background:linear-gradient(180deg,#EEF2FF,var(--bg))}
+.form-card{max-width:620px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:0 24px 60px rgba(15,23,42,.1)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:700;font-size:14.5px;margin:12px 0 6px}
+label small{color:var(--muted);font-weight:600}
+input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#FBFCFE;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(79,70,229,.12)}
+input.bad{border-color:var(--bad)}
+.err{color:var(--bad);font-weight:700;font-size:14px;min-height:22px;margin-top:8px}
+.form-card .btn{width:100%;margin-top:14px;font-size:18px;padding:15px}
+.privacy{color:var(--muted);font-size:13px;text-align:center;margin-top:12px}
+.done{display:none;text-align:center}
+.done .ok{width:70px;height:70px;border-radius:50%;background:#DCFCE7;color:var(--ok);display:grid;place-items:center;font-size:38px;margin:0 auto 12px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.dlbtn{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;border-radius:20px;padding:20px 14px;font-weight:900;font-size:21px;color:#fff;cursor:pointer;border:0;font-family:inherit;
+  background:linear-gradient(135deg,var(--brand),#4338CA);box-shadow:0 12px 30px rgba(79,70,229,.35);transition:transform .15s}
+.dlbtn.apk{background:linear-gradient(135deg,#16A34A,#15803D);box-shadow:0 12px 30px rgba(22,163,74,.35)}
+.dlbtn:hover{transform:translateY(-3px)}
+.dlbtn .i{font-size:38px;line-height:1}
+.dlbtn small{font-weight:600;font-size:13px;opacity:.9}
+.dlbtn .go{margin-top:6px;background:#fff;color:var(--deep);border-radius:12px;padding:6px 22px;font-size:17px}
+.dlbtn.done-mark .go::after{content:" ✓"}
+.hero-dl{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px}
+.hero-dl .dlbtn{flex:1;min-width:200px;flex-direction:row;justify-content:center;gap:10px;font-size:19px;padding:16px 20px}
+.hero-dl .dlbtn .i{font-size:28px}
+.steps{text-align:right;background:#F8FAFC;border-radius:16px;padding:16px 20px;margin-top:18px;font-size:15px}
+.steps li{margin:4px 22px 4px 0}
+
+footer{background:#1E1B4B;color:#C7D2FE;padding:34px 0;text-align:center;font-size:15px}
+footer b{color:#fff}
+.wa-float{position:fixed;left:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:30}
+
+.lightbox{position:fixed;inset:0;background:rgba(10,10,30,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
+.lightbox img{max-height:92vh;border-radius:12px}
+
+@media (max-width:900px){
+  nav a:not(.btn){display:none}
+  .hero .wrap,.feature,.feature:nth-child(even),.price{grid-template-columns:1fr}
+  .feature:nth-child(even) .txt{order:0}
+  .problems,.grid{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .problems,.grid,.gallery,.row,.dl{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .form-card,.price{padding:24px 18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="logo.png" alt="">Ultra POS</a>
+    <nav>
+      <a href="#features">المميزات</a>
+      <a href="#ai">الذكاء الاصطناعي</a>
+      <a href="#screens">صور البرنامج</a>
+      <a href="#download" class="btn primary">حمّل مجاناً</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge">✦ مدمج بالذكاء الاصطناعي</span>
+      <h1>برنامج البيع <em>الذكي</em><br>اللي يخدم عليك</h1>
+      <p class="lead">كاشير، مخزون، ديون، موردين وأرباح في برنامج واحد. ما تحتاجش تتعلّم: تكلّم معاه بالدارجة، صوّرلو فاتورة، وهو يدير الباقي.</p>
+      <div class="hero-dl">
+        <button type="button" class="dlbtn" data-kind="windows"><span class="i">⬇</span><span>تحميل البرنامج<small style="display:block">للحاسوب — ويندوز</small></span></button>
+        <button type="button" class="dlbtn apk" data-kind="android"><span class="i">⬇</span><span>تحميل التطبيق<small style="display:block">للهاتف — أندرويد</small></span></button>
+      </div>
+      <p style="color:#C7D2FE;font-size:14.5px;margin:-6px 0 14px">تجربة مجانية <span class="trial-days">7</span> أيام — سجّل اسمك ورقمك ويبدأ التحميل مباشرة.</p>
+      <div class="trust"><span>✓ يخدم بلا إنترنت</span><span>✓ تخلّص مرة وحدة</span><span>✓ بلا اشتراك شهري</span></div>
+    </div>
+    <div class="shot"><img src="screenshots/pos.jpg" alt="شاشة الكاشير في Ultra POS" width="1400" height="794"></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="head"><h2>تعبت من الحسابات فالورقة؟</h2><p>مشاكل كل تاجر يعرفها… و Ultra POS جا يحلّها.</p></div>
+    <div class="problems">
+      <div class="problem"><span class="ic">📒</span><b>حسابات فالكرّاس</b><span>أخطاء، شطب، وما تعرفش شحال دخلك بالضبط.</span></div>
+      <div class="problem"><span class="ic">📦</span><b>سلعة تخلص فجأة</b><span>تفيق كي يطلبها الزبون وما تلقاهاش.</span></div>
+      <div class="problem"><span class="ic">🧾</span><b>ديون منسية</b><span>شكون عليه؟ وشحال؟ ومن وقتاش؟</span></div>
+      <div class="problem"><span class="ic">😩</span><b>برامج معقّدة</b><span>قوائم وأزرار بزاف، وتحتاج شهور باش تتعلّمها.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><h2>كل محلك في برنامج واحد</h2><p>صور حقيقية من البرنامج — ماشي تصاميم.</p></div>
+
+    <div class="feature">
+      <div class="txt">
+        <span class="tag">⚡ الكاشير</span>
+        <h3>سكانيّ الباركود وبيع في ثواني</h3>
+        <p>القارئ يخدم من أي بلاصة في الشاشة، بلا ما تضغط على حتى خانة.</p>
+        <ul><li>بالحبة، بالميزان (كغ، لتر، متر)، وبالمقاسات والألوان</li><li>نقداً، بالبطاقة، بالتحويل أو بالكريدي على الزبون</li><li>تذكرة 80مم، فاتورة A4/A5، وصل تسليم وفاتورة شكلية</li></ul>
+      </div>
+      <div class="frame"><img src="screenshots/pos.jpg" alt="الكاشير" loading="lazy"></div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <span class="tag">📦 المخزون</span>
+        <h3>سلعتك تحت عينك</h3>
+        <p>الكميات، القيمة بسعر الشراء والبيع، والتنبيه قبل ما تخلص السلعة.</p>
+        <ul><li>جرد بالسكانير بلا ما توقف البيع</li><li>طباعة ملصقات الباركود بالمقاس اللي تحب</li><li>تواريخ الصلاحية والعروض التلقائية</li></ul>
+      </div>
+      <div class="frame"><img src="screenshots/stock.jpg" alt="المخزون" loading="lazy"></div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <span class="tag">📸 بالذكاء الاصطناعي</span>
+        <h3>صوّر فاتورة المورد… والباقي عليه</h3>
+        <p>يقرأ الفاتورة بالعربية أو الفرنسية، يتعرّف على سلعك، يخلق الجديدة، ويزيد المخزون ودين المورد بضغطة.</p>
+        <ul><li>يخدم حتى بلا إنترنت</li><li>يتعلّم أسماء سلع كل مورد مع الوقت</li><li>تصوّر من الهاتف وتوصل للحاسوب مباشرة</li></ul>
+      </div>
+      <div class="frame"><img src="screenshots/scan.jpg" alt="قراءة فاتورة الشراء من صورة" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="ai" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="feature" style="margin:0">
+      <div class="txt">
+        <span class="tag">🤖 المساعد الذكي</span>
+        <h3>ما تحتاجش تتعلّم… تكلّم معاه برك</h3>
+        <p>اكتبلو، صوّرلو، ولا ابعثلو رسالة صوتية بالدارجة — من الحاسوب ولا من الهاتف. يجاوبك بأرقام محلك الحقيقية، ويخدم عليك بعد موافقتك.</p>
+        <div class="chat-demo">
+          <span>🎤 «زيد 20 حليب للستوك»</span>
+          <span class="r">✓ تم! الحليب صار 58 قطعة</span>
+          <span>شحال بعت اليوم؟</span>
+          <span class="r">34,850 د.ج في 47 فاتورة • الربح 9,420 د.ج</span>
+        </div>
+      </div>
+      <div class="frame small"><img src="screenshots/assistant.jpg" alt="المساعد الذكي" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="feature">
+      <div class="txt">
+        <span class="tag">🔔 تنبيهات ذكية</span>
+        <h3>ينبّهك قبل ما تقع المشكلة</h3>
+        <p>سلعة رح تخلص خلال 3 أيام، زبون تعطّل في الخلاص، بيع تحت سعر الشراء، ولا عجز في الصندوق.</p>
+        <ul><li>اقتراح الطلبية: واش تشري وشحال، مرتّب حسب المورد</li><li>السلع الراكدة اللي مجمّدة دراهمك</li></ul>
+      </div>
+      <div class="frame small" style="max-width:380px"><img src="screenshots/alerts.jpg" alt="الإشعارات" loading="lazy"></div>
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <span class="tag">🖥️ عدة حواسيب</span>
+        <h3>عدة حواسيب… محل واحد</h3>
+        <p>ركّبو في عدة حواسيب واربطهم بمسح رمز من الهاتف. كلهم يبيعو على نفس المخزون في نفس الوقت، وكل حاسوب بصندوقو.</p>
+      </div>
+      <div class="frame"><img src="screenshots/stations.jpg" alt="ربط عدة حواسيب" loading="lazy"></div>
+    </div>
+
+    <div class="head" style="margin-top:20px"><h2>ومازال…</h2></div>
+    <div class="grid">
+      <div class="mini"><div class="ic">📱</div><b>تطبيق للهاتف</b><span>مبيعات اليوم، المخزون، الديون، والماسح في جيبك.</span></div>
+      <div class="mini"><div class="ic">💰</div><b>الصندوق</b><span>افتتاح وإغلاق يومي بحساب العجز والزيادة.</span></div>
+      <div class="mini"><div class="ic">📊</div><b>الربح الصافي الحقيقي</b><span>بعد التكلفة والمصاريف والرواتب، بتقارير PDF وExcel.</span></div>
+      <div class="mini"><div class="ic">👥</div><b>الديون والعملاء</b><span>كشف حساب لكل زبون ورسالة تذكير جاهزة.</span></div>
+      <div class="mini"><div class="ic">🚚</div><b>الموردون والمشتريات</b><span>فواتير الشراء ودين كل مورد.</span></div>
+      <div class="mini"><div class="ic">🧑‍💼</div><b>العمّال والمصاريف</b><span>رواتب، تسبيقات، ومصاريف بدفعات.</span></div>
+      <div class="mini"><div class="ic">🕌</div><b>الزكاة</b><span>حساب الزكاة وكشوفها ودفعاتها.</span></div>
+      <div class="mini"><div class="ic">🔒</div><b>مستخدمين وصلاحيات</b><span>مدير وبائع، ونسخ احتياطي تلقائي كل يوم.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head"><h2>صور حقيقية من البرنامج</h2><p>اضغط على أي صورة لتكبيرها.</p></div>
+    <div class="gallery">
+      <figure><img src="screenshots/pos-luxe.jpg" alt="" loading="lazy"><figcaption>الكاشير — ثيم بني وذهبي</figcaption></figure>
+      <figure><img src="screenshots/invoices.jpg" alt="" loading="lazy"><figcaption>الفواتير والفواتير الآجلة</figcaption></figure>
+      <figure><img src="screenshots/reorder.jpg" alt="" loading="lazy"><figcaption>اقتراح الطلبية</figcaption></figure>
+      <figure><img src="screenshots/stocktake.jpg" alt="" loading="lazy"><figcaption>الجرد بالسكانير</figcaption></figure>
+      <figure><img src="screenshots/labels.jpg" alt="" loading="lazy"><figcaption>ملصقات الباركود</figcaption></figure>
+      <figure><img src="screenshots/stock.jpg" alt="" loading="lazy"><figcaption>المخزون وقيمته</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="price">
+      <div>
+        <h2>تخلّص مرة وحدة… ويبقى ليك مدى الحياة</h2>
+        <ul><li>بلا اشتراك شهري</li><li>يخدم بلا إنترنت، وبياناتك تبقى عندك</li><li>يناسب كل المحلات: مواد غذائية، ملابس، أحذية، مكتبات، قطع غيار…</li><li>ويندوز 10 و 11 + تطبيق أندرويد</li></ul>
+      </div>
+      <div style="text-align:center">
+        <div class="big"><span class="trial-days">7</span> أيام</div>
+        <div style="font-size:22px;font-weight:800;margin:8px 0 18px">تجربة مجانية كاملة</div>
+        <button type="button" class="btn primary" data-kind="windows">⬇ تحميل البرنامج</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="head"><h2>تحميل النسخة التجريبية</h2><p>سجّل اسمك ورقمك، وتظهرلك أزرار التحميل: البرنامج للحاسوب والتطبيق للهاتف.</p></div>
+    <div class="form-card">
+      <form id="signup" novalidate>
+        <div class="row">
+          <div><label for="first">الاسم</label><input id="first" name="first" autocomplete="given-name" maxlength="60" required></div>
+          <div><label for="last">اللقب</label><input id="last" name="last" autocomplete="family-name" maxlength="60" required></div>
+        </div>
+        <label for="phone">رقم الهاتف <small>(واتساب إن أمكن)</small></label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 XX XX XX XX" dir="ltr" style="text-align:right" required>
+        <div class="row">
+          <div><label for="wilaya">الولاية <small>(اختياري)</small></label><input id="wilaya" name="wilaya" maxlength="40"></div>
+          <div><label for="business">نوع المحل <small>(اختياري)</small></label>
+            <select id="business" name="business"><option value="">— اختر —</option><option>مواد غذائية</option><option>ملابس وأحذية</option><option>مكتبة</option><option>إكسسوارات وهواتف</option><option>قطع غيار</option><option>عطور وتجميل</option><option>آخر</option></select></div>
+        </div>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn brand" type="submit" id="submit">سجّل وحمّل مجاناً</button>
+        <p class="privacy">نستعمل رقمك فقط لمساعدتك في التثبيت والتفعيل. لا نشاركه مع أي أحد.</p>
+      </form>
+
+      <div class="done" id="done">
+        <div class="ok">✓</div>
+        <h3 style="font-size:24px;font-weight:900">مرحباً <span id="hello"></span>! روابطك جاهزة</h3>
+        <p style="color:var(--muted)">التجربة <span class="trial-days">7</span> أيام مجاناً، وبعدها تفعيل مدى الحياة.</p>
+        <div class="dl">
+          <button type="button" class="dlbtn" id="dl-win" data-kind="windows"><span class="i">🖥️</span>البرنامج<small>للحاسوب — ويندوز 10 / 11 (89 م.ب)</small><span class="go">⬇ تحميل</span></button>
+          <button type="button" class="dlbtn apk" id="dl-apk" data-kind="android"><span class="i">📱</span>التطبيق<small>للهاتف — أندرويد (104 م.ب)</small><span class="go">⬇ تحميل</span></button>
+        </div>
+        <ol class="steps">
+          <li>ثبّت البرنامج على الحاسوب (إن ظهرت رسالة ويندوز اضغط «مزيد من المعلومات» ← «تشغيل على أي حال»).</li>
+          <li>ثبّت التطبيق على الهاتف (اسمح بالتثبيت من مصادر غير معروفة إن طُلب).</li>
+          <li>في البرنامج: الإعدادات ← تطبيق الجوال ← امسح الرمز من التطبيق.</li>
+          <li>للتفعيل مدى الحياة أو أي مساعدة: <a id="wa-link" href="#" style="font-weight:800;color:var(--ok)">واتساب <span class="phone-num"></span></a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>Ultra POS</b> — برنامج البيع والتسيير الذكي • للطلب والتفعيل: <b class="phone-num" dir="ltr"></b></div>
+</footer>
+
+<a class="wa-float" id="wa-float" href="#" aria-label="واتساب" target="_blank" rel="noopener">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.1-1.7-.1l-1.6-.6c-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+</a>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  var C = window.ULTRAPOS || {};
+  document.querySelectorAll('.trial-days').forEach(function (e) { e.textContent = C.trialDays || 7; });
+  document.querySelectorAll('.phone-num').forEach(function (e) { e.textContent = C.phone || ''; });
+  var wa = 'https://wa.me/' + (C.whatsapp || '') + '?text=' + encodeURIComponent('السلام عليكم، حبيت نستفسر على برنامج Ultra POS');
+  document.getElementById('wa-float').href = wa;
+  document.getElementById('wa-link').href = wa;
+
+  // معرض الصور
+  var lb = document.getElementById('lightbox');
+  document.querySelectorAll('.gallery img, .frame img').forEach(function (img) {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', function () { lb.querySelector('img').src = img.src; lb.style.display = 'flex'; });
+  });
+  lb.addEventListener('click', function () { lb.style.display = 'none'; });
+
+  var configured = C.supabaseUrl && C.supabaseUrl.indexOf('YOUR-PROJECT') < 0 && window.supabase;
+  var db = configured ? window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey, { auth: { persistSession: false } }) : null;
+
+  var form = document.getElementById('signup'), err = document.getElementById('err'), btn = document.getElementById('submit');
+  function normPhone(v) {
+    v = (v || '').replace(/[\s\-.()]/g, '').replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+    if (v.indexOf('+213') === 0) v = '0' + v.slice(4); else if (v.indexOf('00213') === 0) v = '0' + v.slice(5); else if (/^213[567]/.test(v)) v = '0' + v.slice(3);
+    if (/^[567]\d{8}$/.test(v)) v = '0' + v;
+    return v;
+  }
+  var KEY = 'ultrapos_lead', wanted = null, lead = null;
+  try { lead = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+
+  function showDownloads(name) {
+    document.getElementById('hello').textContent = name;
+    form.style.display = 'none';
+    document.getElementById('done').style.display = 'block';
+  }
+  if (lead) showDownloads(lead.name);
+
+  /** تحميل: يُسجَّل في القاعدة (بلا انتظار طويل) ثم يبدأ التحميل. */
+  async function download(kind) {
+    var url = kind === 'android' ? C.androidDownloadUrl : C.windowsDownloadUrl;
+    if (db && lead && lead.token) {
+      try { await Promise.race([db.rpc('mark_download', { p_token: lead.token, p_kind: kind }), new Promise(function (r) { setTimeout(r, 2500); })]); } catch (e) {}
+    }
+    document.querySelectorAll('.dlbtn[data-kind="' + kind + '"]').forEach(function (b) { b.classList.add('done-mark'); });
+    location.href = url;
+  }
+
+  // كل أزرار «تحميل»: المسجّل يحمّل مباشرة، وغيره يُنقل للنموذج ثم يبدأ التحميل بعد التسجيل
+  document.querySelectorAll('[data-kind]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var kind = b.getAttribute('data-kind');
+      if (lead) { download(kind); return; }
+      wanted = kind;
+      document.getElementById('download').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { form.first.focus({ preventScroll: true }); }, 600);
+      err.style.color = 'var(--brand)';
+      err.textContent = 'سجّل اسمك ورقمك أولاً، ويبدأ تحميل ' + (kind === 'android' ? 'التطبيق' : 'البرنامج') + ' مباشرة.';
+    });
+  });
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    err.textContent = ''; err.style.color = '';
+    form.querySelectorAll('input').forEach(function (i) { i.classList.remove('bad'); });
+    var first = form.first.value.trim(), last = form.last.value.trim(), phone = normPhone(form.phone.value);
+    var bad = null;
+    if (first.length < 2) bad = [form.first, 'اكتب الاسم.'];
+    else if (last.length < 2) bad = [form.last, 'اكتب اللقب.'];
+    else if (!/^0[567]\d{8}$/.test(phone)) bad = [form.phone, 'رقم الهاتف غير صحيح. مثال: 0661 23 45 67'];
+    if (bad) { bad[0].classList.add('bad'); bad[0].focus(); err.textContent = bad[1]; return; }
+    if (!db) { err.textContent = 'الموقع غير مربوط بقاعدة البيانات بعد (config.js).'; return; }
+
+    btn.disabled = true; btn.textContent = 'جارٍ التسجيل…';
+    var res = await db.rpc('register_lead', {
+      p_first: first, p_last: last, p_phone: phone, p_wilaya: form.wilaya.value.trim() || null, p_business: form.business.value || null,
+      p_source: (new URLSearchParams(location.search).get('utm_source') || document.referrer || 'direct').slice(0, 80),
+    });
+    btn.disabled = false; btn.textContent = 'سجّل وحمّل مجاناً';
+    if (res.error) { err.textContent = 'تعذّر التسجيل، أعد المحاولة. (' + res.error.message + ')'; return; }
+    lead = { name: first, token: res.data };
+    try { localStorage.setItem(KEY, JSON.stringify(lead)); } catch (e) {}
+    showDownloads(first);
+    document.getElementById('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (wanted) download(wanted);
+  });
+})();
+</script>
+</body>
+</html>
